@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-051257-F57F-AbellanetVidalNegativityReductionInclusion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $N,M$ be positive integers, let $\\chi$ be an integer with $1\\le\\chi\\le\\min(N,M)$, and let $\\rho$ be an arbitrary density matrix on $\\mathbb C^N\\otimes\\mathbb C^M$. Define its negativity by\n$$\\mathcal N(\\rho)=\\frac{\\|\\rho^\\Gamma\\|_1-1}{2},\\qquad \\|X\\|_1=\\operatorname{Tr}\\sqrt{X^\\dagger X},$$\nwhere $\\Gamma$ is partial transposition on the second subsystem. Write $\\rho_A=\\operatorname{Tr}_B\\rho$ and define the reduction map on the second subsystem by $\\mathrm{RED}_\\chi(X)=\\operatorname{Tr}(X)I_M-X/\\chi$.\n\nIs the following implication true for every such $N,M,\\chi,\\rho$?\n$$\\mathcal N(\\rho)\\le\\frac{\\chi-1}{2}\\quad\\Longrightarrow\\quad (\\mathrm{id}\\otimes\\mathrm{RED}_\\chi)(\\rho)=\\rho_A\\otimes I_M-\\frac{\\rho}{\\chi}\\succeq 0.$$\n\nThis is the non-FS inclusion raised in §5.4 of the paper. Its attained-threshold version assumes $\\mathcal N(\\rho)=(\\chi-1)/2$. A counterexample at that threshold also settles the stated sublevel inclusion.",
+          "title": "Does the negativity bound imply positive χ-reduction?",
+          "value": "The negativity threshold and positive reduction each give a necessary criterion for Schmidt number at most χ. Resolving this inclusion determines whether satisfying the negativity threshold necessarily guarantees the positive-reduction criterion."
+        },
+        "zh": {
+          "statement": "设 $N,M$ 为正整数，$\\chi$ 为满足 $1\\le\\chi\\le\\min(N,M)$ 的整数，$\\rho$ 为 $\\mathbb C^N\\otimes\\mathbb C^M$ 上任意密度矩阵。其纠缠负性定义为\n$$\\mathcal N(\\rho)=\\frac{\\|\\rho^\\Gamma\\|_1-1}{2},\\qquad \\|X\\|_1=\\operatorname{Tr}\\sqrt{X^\\dagger X},$$\n其中 $\\Gamma$ 表示对第二个子系统作部分转置。记 $\\rho_A=\\operatorname{Tr}_B\\rho$，定义作用于第二个子系统的约化映射 $\\mathrm{RED}_\\chi(X)=\\operatorname{Tr}(X)I_M-X/\\chi$。\n\n对所有满足上述条件的 $N,M,\\chi,\\rho$，下列蕴含是否成立？\n$$\\mathcal N(\\rho)\\le\\frac{\\chi-1}{2}\\quad\\Longrightarrow\\quad (\\mathrm{id}\\otimes\\mathrm{RED}_\\chi)(\\rho)=\\rho_A\\otimes I_M-\\frac{\\rho}{\\chi}\\succeq 0.$$\n\n这是论文第 5.4 节提出的非谱意义（non-FS）包含关系。达到阈值的版本假设 $\\mathcal N(\\rho)=(\\chi-1)/2$。达到阈值的反例也能否证上述次水平集包含关系。",
+          "title": "纠缠负性上界是否蕴含正的 χ-约化？",
+          "value": "纠缠负性阈值和正约化分别给出 Schmidt 数至多为 χ 的必要条件。解决这一包含关系即可判定满足纠缠负性上界是否必然满足正约化判据。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jofre Abellanet-Vidal",
+          "Guillem Müller-Rigat",
+          "Albert Rico",
+          "Anna Sanpera"
+        ],
+        "locator": "§5.4, p. 12, paragraph immediately after Eq. (44), ending the first sentence with “which is also unknown for the non-FS case.”",
+        "path": "README.md",
+        "prior_credit": "Abellanet-Vidal, Müller-Rigat, Rico and Sanpera explicitly left the non-FS inclusion open in arXiv:2604.02420v2, §5.4. Lemma 3 and Theorem 7 establish the individual necessary criteria. The TrureTuring team later refuted the attained-threshold implication in the fixed declaration D5.S3.QuantumBounds.NegativityReductionInclusionRefutation.result, which also settles the sublevel implication. The FS inclusion is a separate problem.",
+        "revision": "95eadfc1d26c529b292ace3fd062afddbc61ddd8",
+        "sha256": "f4821067f775222487d2a06af8c98f94b6e0e3b03b7cc2e793b4e7d91d704044"
+      },
+      "state": "preparing",
+      "target_digest": "d026ecd205ae3fe8beae2590d12fdf7d4846658ecd3f7ee861fb63a447f7994c"
+    }
+  }
 }
