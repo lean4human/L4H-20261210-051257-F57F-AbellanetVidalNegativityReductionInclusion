@@ -24,6 +24,30 @@
           "value": "纠缠负性阈值和正约化分别给出 Schmidt 数至多为 χ 的必要条件。解决这一包含关系即可判定满足纠缠负性上界是否必然满足正约化判据。"
         }
       },
+      "review": {
+        "boundary_cases": "Order one gives a zero negativity bound and the ordinary reduction map. The smaller dimension is included as a valid order, and the lower bound prevents division by zero. An empty index type is ruled out by the order bounds.",
+        "correspondence": {
+          "conclusion": "The target requires the reduction output on the same state to be positive semidefinite. The tensor identity acts on the right subsystem and the inverse of the order scales the original density matrix.",
+          "correspondence": "Finite index types represent the product basis, their cardinalities represent the two dimensions, and the real trace of the positive square root gives the trace norm. The target preserves the inclusive inequality and the direction from negativity to positive reduction.",
+          "definitions": "Definition 2 provides the trace norm and negativity. Equation 35 defines reduction. The two coordinate functions implement right partial transposition and the trace over the right factor, and the matrix expression is the reduction on that factor.",
+          "hypotheses": "The universal inputs are two finite complex subsystem dimensions, a positive semidefinite matrix of trace one, and a positive natural order at most both dimensions. The state has negativity at most half the difference between the order and one.",
+          "reviewer": "site-review-m48Ow1CfDTH8gr8D-Nl6Yz1EXWVg1-oVCU75ssOlc8U",
+          "scope": "Both tests act on the given state in the non-spectral inclusion. The separate spectral inquiry tests every global unitary conjugate. The later equality specialization shares the same definitions and supplies a counterexample within the inclusive bound.",
+          "source_statement": "The first paragraph after equation 44 explicitly calls the non-spectral inclusion unknown. The target expands that inclusion pointwise using the bound from section 5.2 and the positive reduction criterion from section 5.3."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its three matrix operations directly. The separate optional disproof uses the cited Trureturing declaration at the pinned revision.",
+        "domains": "The two finite index types have decidable equality for the matrix operations. Their cardinalities are positive whenever an admissible order exists. Natural orders under the lower bound represent exactly the positive integer orders in the statement.",
+        "evidence": {
+          "audit_sha256": "8502363b842c64b6979a5554c1de51608675a331ac17a9ef5eb147765f04e3fb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d7412ff387b6b51ba18eb6f42619743c876897d2ac518533be3c74d1e0447c0e"
+        },
+        "nonvacuity": "A product basis projection is a trace-one positive semidefinite state with zero negativity for any allowed subsystem dimensions. The pinned counterexample uses order two in two three-dimensional factors, so its order satisfies both bounds.",
+        "preparer": "site-publication-95eadfc1d26c529b292ace3fd062afddbc61ddd8",
+        "reviewer": "site-review-m48Ow1CfDTH8gr8D-Nl6Yz1EXWVg1-oVCU75ssOlc8U",
+        "source_sha256": "f4821067f775222487d2a06af8c98f94b6e0e3b03b7cc2e793b4e7d91d704044",
+        "target_digest": "d026ecd205ae3fe8beae2590d12fdf7d4846658ecd3f7ee861fb63a447f7994c"
+      },
       "source": {
         "authors": [
           "Jofre Abellanet-Vidal",
@@ -37,7 +61,7 @@
         "revision": "95eadfc1d26c529b292ace3fd062afddbc61ddd8",
         "sha256": "f4821067f775222487d2a06af8c98f94b6e0e3b03b7cc2e793b4e7d91d704044"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d026ecd205ae3fe8beae2590d12fdf7d4846658ecd3f7ee861fb63a447f7994c"
     }
   }
