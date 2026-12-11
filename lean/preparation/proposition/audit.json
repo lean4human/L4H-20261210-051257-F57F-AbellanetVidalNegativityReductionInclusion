@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower bound excludes empty factors, and the upper bounds include an order equal to the smaller dimension.",
+      "clause": "density-and-order",
+      "conclusion": "Every allowed choice feeds into the pointwise implication concerning the corresponding reduced matrix.",
+      "definitions": "Cardinalities give the subsystem dimensions and the product index type represents a product basis.",
+      "dependencies": "Fintype supplies the finite index enumerations and decidable equality supplies the matrix identity operations.",
+      "hypotheses": "Positive semidefiniteness and unit trace implement the density assumption, with the natural order bounded by both cardinalities.",
+      "nonvacuity": "Each pair of positive dimensions admits the rank-one projector onto a product basis vector and order one.",
+      "quantifiers": "Both finite subsystem dimensions, the state, and the positive integer reduction order are universally quantified.",
+      "scope_and_credit": "The paper orders the dimensions in particular spectral criteria. Definition 2, Lemma 3 and Theorem 7 state the pointwise criteria for finite bipartite states. The order bound uses the smaller dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unit trace excludes the zero matrix. Positive semidefiniteness allows singular matrices and hence pure-state projections.",
+      "clause": "density-normalization",
+      "conclusion": "The result is conditional on a physical density matrix. The trace-one condition also fixes the constant used in the negativity formula.",
+      "definitions": "Positive semidefiniteness and unit trace jointly specify the density matrix normalization in the product basis.",
+      "dependencies": "The two assumptions use the complex matrix positive semidefinite predicate and trace supplied by Mathlib.",
+      "hypotheses": "Both hypotheses constrain the same matrix. The order hypothesis follows separately in the Lean binder.",
+      "nonvacuity": "A projection onto a unit product vector is positive semidefinite and has trace one.",
+      "quantifiers": "Each arbitrary finite bipartite matrix is tested under both density conditions before the reduction implication is applied.",
+      "scope_and_credit": "The paper identifies generic states as unit trace positive semidefinite matrices on page 13 in the proof of Theorem 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In a one-dimensional second factor the exchange leaves every entry unchanged, as transposition on that factor should.",
+      "clause": "partial-transpose",
+      "conclusion": "This yields the partially transposed matrix used as the argument of the trace norm in the negativity.",
+      "definitions": "The second coordinates of the row and column are exchanged while their first coordinates stay in place.",
+      "dependencies": "The entry rule uses only the product projections and the matrix entries and therefore requires no separate basis axiom.",
+      "hypotheses": "The formula is linear and acts on all complex matrices of the product size, including admissible density matrices.",
+      "nonvacuity": "For larger factors, entries with distinct right indices exhibit the exchange directly in the Lean definition.",
+      "quantifiers": "The coordinate rule applies to every row and column in the product basis for any state under consideration.",
+      "scope_and_credit": "Definition 2 permits partial transposition on either factor for computing negativity. Their outputs differ by full transpose, which preserves singular values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Gram matrix can be singular. Its positive square root and trace remain defined, including for pure states.",
+      "clause": "negativity-and-trace-norm",
+      "conclusion": "The real part of the trace of the positive square root gives the real trace norm, so the result has the type needed for the real bound.",
+      "definitions": "The adjoint times the original matrix is the positive Gram matrix. Its positive square root is traced before subtracting one and dividing by two.",
+      "dependencies": "Mathlib supplies the adjoint, multiplication, trace and continuous functional calculus square root for the Gram matrix.",
+      "hypotheses": "The matrix is of finite complex size, and unit trace is imposed on the density matrix in the enclosing proposition.",
+      "nonvacuity": "A product basis projection has trace norm one after partial transposition and hence negativity zero.",
+      "quantifiers": "The trace-norm formula applies to the partial transpose of every state quantified in the target.",
+      "scope_and_credit": "Equation 7 of the cited paper fixes this negativity. The reduction-map negativity defined separately in Appendix A measures a different quantity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton right basis makes the sum a single entry and recovers the natural identification with the left factor.",
+      "clause": "right-partial-trace",
+      "conclusion": "The output is a square complex matrix on the left factor, so its tensor lift with the right identity has the same size as the state.",
+      "definitions": "The third index in the Lean expression is the summation variable and is used on both right coordinates, as in the manuscript.",
+      "dependencies": "The finite sum is supplied by Mathlib and does not require an enumeration to be fixed in the statement.",
+      "hypotheses": "Right indices form a finite type, which corresponds to the finite range from one to the right dimension.",
+      "nonvacuity": "For a product basis projector the partial trace is the basis projector onto its left component.",
+      "quantifiers": "For every entry in the left subsystem, the sum ranges over all right basis indices.",
+      "scope_and_credit": "The left marginal obtained by tracing out the right factor implements the trace term induced by applying the map in equation 35 to the second tensor factor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one this is the ordinary reduction map. On a one-dimensional right subsystem with order one its output is zero.",
+      "clause": "reduction-map",
+      "conclusion": "Extending the single-factor map linearly gives the left marginal tensored with the right identity minus the scaled bipartite input.",
+      "definitions": "The trace of a right-factor matrix multiplies the right identity, and the input is subtracted after scaling by the inverse order.",
+      "dependencies": "The Lean target expands the lifted map directly using the partial trace, the Kronecker product, and complex scalar multiplication.",
+      "hypotheses": "The allowed natural order is positive. Its reciprocal in the complex scalar field is therefore defined as in the source formula.",
+      "nonvacuity": "At any allowed order, evaluating on a right-factor rank-one projection realizes the trace term and the subtraction term.",
+      "quantifiers": "The displayed map applies to any complex matrix on the right subsystem and acts on the right factor of each state under review.",
+      "scope_and_credit": "Equation 35 gives the right-factor map, and equation 36 applies it to a bipartite state with identity acting on the first factor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order one gives ordinary right reduction. For a one-dimensional right factor the order is one and the reduced output is zero.",
+      "clause": "positive-reduction",
+      "conclusion": "The positive semidefinite predicate imposes the matrix order required by the right side of the implication.",
+      "definitions": "Applying the trace term of the right reduction gives the left marginal tensored with the right identity. The other term scales the original state by the reciprocal order.",
+      "dependencies": "The expression uses the defined right partial trace and the Mathlib matrix Kronecker product, identity and scalar action.",
+      "hypotheses": "The lower bound on the order makes its complex cast nonzero, so multiplication by its inverse is ordinary scalar division.",
+      "nonvacuity": "Product projections satisfy the reduction condition. The fixed two-qutrit example has a negative quadratic form for the same matrix expression.",
+      "quantifiers": "The reduction output is formed for the same state, right subsystem and order already fixed by the universal binders.",
+      "scope_and_credit": "Equation 35 and the tensor placement in equation 36 determine this map. The later result disproves positivity for a specific state under the stated bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An attained threshold satisfies the antecedent by reflexivity after rewriting. States of strictly smaller negativity satisfy it as well.",
+      "clause": "sublevel-implication",
+      "conclusion": "The implication runs from the negativity bound for the given state to the positivity of its reduced image.",
+      "definitions": "The antecedent uses the Definition 2 negativity, and the consequent uses the right reduction defined by equation 35.",
+      "dependencies": "The two matrix tests are expressed in the frozen file. The optional proof uses the cited negation of the equality-restricted claim.",
+      "hypotheses": "The sublevel inequality is inclusive. The cast to real is performed before subtracting one and dividing by two.",
+      "nonvacuity": "The archived two-qutrit counterexample attains the order-two bound and fails positivity, so the assumptions are jointly realized.",
+      "quantifiers": "The implication ranges over every admissible state and order, so one admissible counterexample refutes it.",
+      "scope_and_credit": "Section 5.4 attributes this non-spectral question to the paper authors. The later fixed counterexample is attributed to Trureturing. The related spectral question involves the entire global unitary orbit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d7412ff387b6b51ba18eb6f42619743c876897d2ac518533be3c74d1e0447c0e",
+  "repository": "lean4human/L4H-20261210-051257-F57F-AbellanetVidalNegativityReductionInclusion",
+  "reviewer_operation": "site-review-m48Ow1CfDTH8gr8D-Nl6Yz1EXWVg1-oVCU75ssOlc8U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first sentence after equation 44 raises the pointwise non-spectral inclusion as well as the separate spectral question. The audit covers finite bipartite domains, density normalization, inclusive order bounds, right partial transpose, trace norm and negativity, right partial trace, and the positive reduction consequent for the same state. Lemma 3 supplies the negativity bound. The manuscript records equality as the scope of the later Trureturing counterexample.",
+  "source_digest": "f4821067f775222487d2a06af8c98f94b6e0e3b03b7cc2e793b4e7d91d704044",
+  "target_id": "proposition"
+}
