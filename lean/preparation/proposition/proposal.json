@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N,M$ be positive integers, let $\\chi$ be an integer with $1\\le\\chi\\le\\min(N,M)$, and let $\\rho$ be an arbitrary density matrix on $\\mathbb C^N\\otimes\\mathbb C^M$.",
+      "id": "density-and-order",
+      "lean_fragment": "∀ (a b : Type) [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]\n    (ρ : Matrix (a × b) (a × b) ℂ) (χ : ℕ),\n    ρ.PosSemidef → ρ.trace = 1 → 1 ≤ χ →\n    χ ≤ Fintype.card a → χ ≤ Fintype.card b →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The density matrix satisfies $\\rho\\succeq 0$ and $\\operatorname{Tr}\\rho=1$.",
+      "id": "density-normalization",
+      "lean_fragment": "ρ.PosSemidef → ρ.trace = 1 → 1 ≤ χ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$(\\rho^\\Gamma)_{(i,j),(k,l)}=\\rho_{(i,l),(k,j)}$",
+      "id": "partial-transpose",
+      "lean_fragment": "fun i j => ρ (i.1, j.2) (j.1, i.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\mathcal N(\\rho)=\\frac{\\|\\rho^\\Gamma\\|_1-1}{2},\\qquad \\|X\\|_1=\\operatorname{Tr}\\sqrt{X^\\dagger X},$$",
+      "id": "negativity-and-trace-norm",
+      "lean_fragment": "(RCLike.re (Matrix.trace\n    (CFC.sqrt ((negativityReductionPartialTranspose ρ)ᴴ *\n      negativityReductionPartialTranspose ρ))) - 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$(\\rho_A)_{i,k}=\\sum_{j=1}^M\\rho_{(i,j),(k,j)}$",
+      "id": "right-partial-trace",
+      "lean_fragment": "fun i j => ∑ k : b, ρ (i, k) (j, k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\mathrm{RED}_\\chi(X)=\\operatorname{Tr}(X)I_M-X/\\chi$",
+      "id": "reduction-map",
+      "lean_fragment": "(negativityReductionPartialTraceRight ρ ⊗ₖ (1 : Matrix b b ℂ) -\n      ((χ : ℂ)⁻¹) • ρ).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(\\mathrm{id}\\otimes\\mathrm{RED}_\\chi)(\\rho)=\\rho_A\\otimes I_M-\\frac{\\rho}{\\chi}\\succeq 0.",
+      "id": "positive-reduction",
+      "lean_fragment": "(negativityReductionPartialTraceRight ρ ⊗ₖ (1 : Matrix b b ℂ) -\n      ((χ : ℂ)⁻¹) • ρ).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the following implication true for every such $N,M,\\chi,\\rho$?\n$$\\mathcal N(\\rho)\\le\\frac{\\chi-1}{2}\\quad\\Longrightarrow\\quad (\\mathrm{id}\\otimes\\mathrm{RED}_\\chi)(\\rho)=\\rho_A\\otimes I_M-\\frac{\\rho}{\\chi}\\succeq 0.$$",
+      "id": "sublevel-implication",
+      "lean_fragment": "negativityReductionNegativity ρ ≤ ((χ : ℝ) - 1) / 2 →\n    (negativityReductionPartialTraceRight ρ ⊗ₖ (1 : Matrix b b ℂ) -\n      ((χ : ℂ)⁻¹) • ρ).PosSemidef",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-95eadfc1d26c529b292ace3fd062afddbc61ddd8",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition expresses the non-spectral inclusion for every finite-dimensional bipartite density matrix and every permitted reduction order. A later formal counterexample at equality also answers this inclusion, since equality satisfies its inequality.",
+      "credit": "Jofre Abellanet-Vidal, Guillem Müller-Rigat, Albert Rico and Anna Sanpera posed the non-spectral question in the paragraph after equation forty-four of section five point four. Their formula for pure-state negativity and their theorem on the spectrum of reduction are mathematical background. The Trureturing team supplied the later two-qutrit counterexample and its formal disproof.",
+      "motivation": "A bound on the Schmidt number gives both a negativity bound and positivity under reduction of the corresponding order. The question asks whether the negativity bound alone already guarantees positive reduction.",
+      "statement": "Let $N,M$ be positive integers, let $\\chi$ be an integer with $1\\le\\chi\\le\\min(N,M)$, and let $\\rho$ be an arbitrary density matrix on $\\mathbb C^N\\otimes\\mathbb C^M$. Define its negativity by\n$$\\mathcal N(\\rho)=\\frac{\\|\\rho^\\Gamma\\|_1-1}{2},\\qquad \\|X\\|_1=\\operatorname{Tr}\\sqrt{X^\\dagger X},$$\nwhere $\\Gamma$ is partial transposition on the second subsystem. Write $\\rho_A=\\operatorname{Tr}_B\\rho$ and define the reduction map on the second subsystem by $\\mathrm{RED}_\\chi(X)=\\operatorname{Tr}(X)I_M-X/\\chi$.\n\nIs the following implication true for every such $N,M,\\chi,\\rho$?\n$$\\mathcal N(\\rho)\\le\\frac{\\chi-1}{2}\\quad\\Longrightarrow\\quad (\\mathrm{id}\\otimes\\mathrm{RED}_\\chi)(\\rho)=\\rho_A\\otimes I_M-\\frac{\\rho}{\\chi}\\succeq 0.$$\n\nThis is the non-FS inclusion raised in §5.4 of the paper. Its attained-threshold version assumes $\\mathcal N(\\rho)=(\\chi-1)/2$. A counterexample at that threshold also settles the stated sublevel inclusion.",
+      "title": "Does the negativity bound imply positive χ-reduction?"
+    },
+    "zh": {
+      "contribution": "Lean 命题把非谱包含关系表述为适用于任意有限维双系统密度矩阵和每个允许约化阶数的蕴含。达到阈值自然满足上界条件，因此后来的等号反例也回答这一包含问题。",
+      "credit": "Jofre Abellanet-Vidal、Guillem Müller-Rigat、Albert Rico 和 Anna Sanpera 在第 5.4 节式 44 后提出非谱问题。同版论文给出了纯态负性公式和约化谱定理。后续双三能级反例及其形式化否证归功于 Trureturing 团队。",
+      "motivation": "Schmidt 数有上界时可以得到纠缠负性上界，也可以得到相应阶数的正约化。原题问单凭纠缠负性上界是否已经保证正约化。",
+      "statement": "设 $N,M$ 为正整数，$\\chi$ 为满足 $1\\le\\chi\\le\\min(N,M)$ 的整数，$\\rho$ 为 $\\mathbb C^N\\otimes\\mathbb C^M$ 上任意密度矩阵。其纠缠负性定义为\n$$\\mathcal N(\\rho)=\\frac{\\|\\rho^\\Gamma\\|_1-1}{2},\\qquad \\|X\\|_1=\\operatorname{Tr}\\sqrt{X^\\dagger X},$$\n其中 $\\Gamma$ 表示对第二个子系统作部分转置。记 $\\rho_A=\\operatorname{Tr}_B\\rho$，定义作用于第二个子系统的约化映射 $\\mathrm{RED}_\\chi(X)=\\operatorname{Tr}(X)I_M-X/\\chi$。\n\n对所有满足上述条件的 $N,M,\\chi,\\rho$，下列蕴含是否成立？\n$$\\mathcal N(\\rho)\\le\\frac{\\chi-1}{2}\\quad\\Longrightarrow\\quad (\\mathrm{id}\\otimes\\mathrm{RED}_\\chi)(\\rho)=\\rho_A\\otimes I_M-\\frac{\\rho}{\\chi}\\succeq 0.$$\n\n这是论文第 5.4 节提出的非谱意义（non-FS）包含关系。达到阈值的版本假设 $\\mathcal N(\\rho)=(\\chi-1)/2$。达到阈值的反例也能否证上述次水平集包含关系。",
+      "title": "纠缠负性上界是否蕴含正的 χ-约化？"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-051257-F57F-AbellanetVidalNegativityReductionInclusion",
+  "review_scope": {
+    "boundary_cases": "Order one gives a zero negativity bound and the ordinary reduction map. The smaller dimension is included as a valid order, and the lower bound prevents division by zero. An empty index type is ruled out by the order bounds.",
+    "correspondence": {
+      "conclusion": "The target requires the reduction output on the same state to be positive semidefinite. The tensor identity acts on the right subsystem and the inverse of the order scales the original density matrix.",
+      "correspondence": "Finite index types represent the product basis, their cardinalities represent the two dimensions, and the real trace of the positive square root gives the trace norm. The target preserves the inclusive inequality and the direction from negativity to positive reduction.",
+      "definitions": "Definition 2 provides the trace norm and negativity. Equation 35 defines reduction. The two coordinate functions implement right partial transposition and the trace over the right factor, and the matrix expression is the reduction on that factor.",
+      "hypotheses": "The universal inputs are two finite complex subsystem dimensions, a positive semidefinite matrix of trace one, and a positive natural order at most both dimensions. The state has negativity at most half the difference between the order and one.",
+      "reviewer": "site-review-m48Ow1CfDTH8gr8D-Nl6Yz1EXWVg1-oVCU75ssOlc8U",
+      "scope": "Both tests act on the given state in the non-spectral inclusion. The separate spectral inquiry tests every global unitary conjugate. The later equality specialization shares the same definitions and supplies a counterexample within the inclusive bound.",
+      "source_statement": "The first paragraph after equation 44 explicitly calls the non-spectral inclusion unknown. The target expands that inclusion pointwise using the bound from section 5.2 and the positive reduction criterion from section 5.3."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its three matrix operations directly. The separate optional disproof uses the cited Trureturing declaration at the pinned revision.",
+    "domains": "The two finite index types have decidable equality for the matrix operations. Their cardinalities are positive whenever an admissible order exists. Natural orders under the lower bound represent exactly the positive integer orders in the statement.",
+    "nonvacuity": "A product basis projection is a trace-one positive semidefinite state with zero negativity for any allowed subsystem dimensions. The pinned counterexample uses order two in two three-dimensional factors, so its order satisfies both bounds.",
+    "preparer": "site-publication-95eadfc1d26c529b292ace3fd062afddbc61ddd8",
+    "reviewer": "site-review-m48Ow1CfDTH8gr8D-Nl6Yz1EXWVg1-oVCU75ssOlc8U",
+    "source_sha256": "f4821067f775222487d2a06af8c98f94b6e0e3b03b7cc2e793b4e7d91d704044",
+    "target_digest": "d026ecd205ae3fe8beae2590d12fdf7d4846658ecd3f7ee861fb63a447f7994c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jofre Abellanet-Vidal",
+      "Guillem Müller-Rigat",
+      "Albert Rico",
+      "Anna Sanpera"
+    ],
+    "locator": "§5.4, p. 12, paragraph immediately after Eq. (44), ending the first sentence with “which is also unknown for the non-FS case.”",
+    "path": "README.md",
+    "prior_credit": "Abellanet-Vidal, Müller-Rigat, Rico and Sanpera explicitly left the non-FS inclusion open in arXiv:2604.02420v2, §5.4. Lemma 3 and Theorem 7 establish the individual necessary criteria. The TrureTuring team later refuted the attained-threshold implication in the fixed declaration D5.S3.QuantumBounds.NegativityReductionInclusionRefutation.result, which also settles the sublevel implication. The FS inclusion is a separate problem.",
+    "revision": "95eadfc1d26c529b292ace3fd062afddbc61ddd8",
+    "sha256": "f4821067f775222487d2a06af8c98f94b6e0e3b03b7cc2e793b4e7d91d704044"
+  },
+  "source_digest": "f4821067f775222487d2a06af8c98f94b6e0e3b03b7cc2e793b4e7d91d704044",
+  "sources": {
+    "README.md": {
+      "sha256": "f4821067f775222487d2a06af8c98f94b6e0e3b03b7cc2e793b4e7d91d704044"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder MatrixOrder Kronecker\n\ndef negativityReductionPartialTranspose {a b : Type}\n    (ρ : Matrix (a × b) (a × b) ℂ) : Matrix (a × b) (a × b) ℂ :=\n  fun i j => ρ (i.1, j.2) (j.1, i.2)\n\nnoncomputable def negativityReductionNegativity {a b : Type}\n    [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]\n    (ρ : Matrix (a × b) (a × b) ℂ) : ℝ :=\n  (RCLike.re (Matrix.trace\n    (CFC.sqrt ((negativityReductionPartialTranspose ρ)ᴴ *\n      negativityReductionPartialTranspose ρ))) - 1) / 2\n\nnoncomputable def negativityReductionPartialTraceRight {a b : Type} [Fintype b]\n    (ρ : Matrix (a × b) (a × b) ℂ) : Matrix a a ℂ :=\n  fun i j => ∑ k : b, ρ (i, k) (j, k)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (a b : Type) [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]\n    (ρ : Matrix (a × b) (a × b) ℂ) (χ : ℕ),\n    ρ.PosSemidef → ρ.trace = 1 → 1 ≤ χ →\n    χ ≤ Fintype.card a → χ ≤ Fintype.card b →\n    negativityReductionNegativity ρ ≤ ((χ : ℝ) - 1) / 2 →\n    (negativityReductionPartialTraceRight ρ ⊗ₖ (1 : Matrix b b ℂ) -\n      ((χ : ℂ)⁻¹) • ρ).PosSemidef\n",
+    "state": "preparing",
+    "target_digest": "d026ecd205ae3fe8beae2590d12fdf7d4846658ecd3f7ee861fb63a447f7994c"
+  },
+  "target_id": "proposition"
+}
